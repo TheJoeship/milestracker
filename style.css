@@ -1,0 +1,309 @@
+/********************************************************** Site Wide ********************************************************/
+/*
+ Flex is used throughout the styling of the site which I have prior knowledge of from taking CSE 134B w/ Prof. Powell
+ Syllabus can be found here: https://classes.pint.com/cse134b/
+ There may be some other things I do outside of the scope of the class like transformations for example, I don't always
+ recall what is from 134B / 170 so apologies there I'm trying my best. I'm happy to answer any questions about any coding
+ or styling decisions made!
+ */
+/* root elements */
+:root{
+    --gunmetal: #293241;
+    --red: #E62727;
+    --white: #FFFFFF;
+    --cream: #F3F2EC;
+    --platnium: #DCDCDC;
+    --blue: #1E93AB;
+    font-family: Inter, serif;
+    font-size: 16px;
+    background-color: var(--cream);
+}
+/***** Site Body *****/
+body {
+    color: var(--gunmetal);
+}
+
+/********************** Menu Bar *************************/
+.menu ul {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 1rem;
+    padding: 0 1.25rem;
+}
+
+.menu li {
+    flex: 1; /* flex container */
+}
+
+/* make the entire icon clickable by wrapping a */
+.menu li a {
+    text-decoration: none;
+    color: var(--cream);
+    background-color: var(--blue);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 1.25rem;
+    max-width: 12rem;
+    margin: 0 auto;
+    font-size: 1.2rem;
+    transition: transform 0.3s;
+    border-radius: 40px;
+}
+/* hover effect from: https://menuhover.com/ */
+.menu li a.active {
+    background-color: var(--red);
+}
+.menu li a:hover {
+    transform: scale(1.1);
+}
+
+/******** MilesTracker Logo next to Task bar on all pages except home ************/
+.menu-logo {
+    display: flex;
+    align-items: center;
+    margin-left: 1rem;
+}
+.menu-logo img {
+    width: 5em;
+    height: 5em;
+}
+.header-not-home {
+    display: grid;  /* See I use grids too! */
+    grid-template-columns: auto 1fr;
+}
+
+
+/********************************************************** Home Page Styling ********************************************************/
+body.homepage {
+    background-image: url("./svg/WorldMap.svg");
+    background-size: cover;
+}
+
+.homepage main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+
+/***** Home Page Logo *****/
+.homepage-logo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 3rem;
+}
+
+.homepage-logo .logo-itself {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    margin-bottom: 0;
+}
+
+.homepage-logo img {
+    width: 7em;
+    height: 7em;
+}
+
+.homepage-logo p {
+    margin-top: -3rem;
+    font-size: 1.5rem;
+    text-align: center;
+    font-weight: 500;
+}
+
+/***** Steps ****/
+
+.steps {
+    margin-top: 3rem;
+    display: flex;
+    gap: 3rem;
+}
+
+.step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 2.5rem;
+    background-color: var(--white);
+    width: 10rem;
+    height: 10rem;
+    border-radius: 20px;
+}
+
+.step img {
+    width: 4rem;
+    height: auto;
+}
+
+.step h3 {
+    color: var(--blue);
+    text-decoration: underline;
+    margin-bottom: 0;
+    font-size: 1.5rem;
+}
+.step p {
+    font-weight: 400;
+}
+/**************************************************** Enrollment Page Styling ***************************************************/
+
+/********* Top Image ***********/
+#enrollment-img {
+    width: 40%;
+    height: auto;
+    display: block;
+    margin: 2rem auto;
+}
+#enrollment-header {
+    margin-left: 4rem;
+    background-color: var(--blue);
+    width: 30rem;
+    font-size: 1.5rem;
+    padding: 1.5rem;
+    margin-bottom: 0;
+    border-radius: 20px 20px 0 0;
+    color: var(--white);
+    text-align: center;
+}
+/******************* Enrollment Form Styling **********************/
+
+/* Stack label onto input except radio field, got this from: https://stackoverflow.com/questions/6046110/styling-form-with-label-above-inputs */
+/******* layout stuff ********/
+.inputpair {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+#arrows {
+    height: 4rem;
+    width: 4rem;
+}
+.dest-loc-wrapper {
+    display: flex;
+    gap: 1rem;
+}
+
+.org-dest-wrapper {
+    display: flex;
+}
+
+#enrollform {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    margin: 4rem;
+    padding: 3rem;
+    border-radius: 0 0 20px 20px;
+    background-color: var(--white);
+    margin-top: 0;
+}
+/* row 1 */
+.radios {
+    grid-column: 1 / -1;
+    display: flex;
+    gap: 0.3rem;
+}
+/* row 2 */
+.row-2-wrapper {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+}
+
+/* row 3 */
+.row-3-wrapper {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+}
+
+/* row 4 */
+.row-4-wrapper {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+}
+
+/****** form styling *******/
+#enrollform button {
+    background-color: var(--red);
+    border: none;
+    color: var(--cream);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 1rem;
+    font-size: 1rem;
+    border-radius: 40px;
+    transition: transform 0.3s;
+}
+#enrollform button:hover {
+    transform: scale(1.05);
+    cursor: pointer;
+}
+
+.inputpair input,
+.inputpair select {
+    padding: 0.8rem;
+    border-radius: 10px;
+    border: 1px solid lightgrey;
+    font-family: Inter, serif;
+    font-size: 1rem;
+}
+
+.inputpair input::placeholder,
+.inputpair select::placeholder {
+    color: #999;
+}
+
+/*
+   Had no idea how to change the look of the default calendar icon when input type=date so a quick google search yielded:
+   https://stackoverflow.com/questions/29436074/change-date-input-triangle-to-a-calendar-icon
+   Which worked for me after a little adaptation of the code!
+ */
+input[type="date"]::-webkit-calendar-picker-indicator {
+    color: rgba(0, 0, 0, 0);
+    opacity: 1;
+    display: block;
+    background: url("/svg/mdi--calendar.svg") no-repeat;
+    width: 20px;
+    height: 20px;
+    border-width: thin;
+}
+
+.radios input {
+    accent-color: var(--red);
+    height: 1rem;
+    width: 1rem;
+}
+
+input:disabled {
+    opacity: 0.2;
+    cursor: not-allowed;
+}
+
+.error-message {
+    color: var(--red);
+    font-size: 0.85rem;
+    margin-top: 4px;
+    display: none;
+}
+
+input.invalid {
+    border-color: var(--red);
+    animation: pulse 2s infinite;
+}
+
+
+
+
+
+

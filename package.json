@@ -1,0 +1,10 @@
+{
+  "name": "MilesTracker",
+  "version": "1.0.0",
+  "description": "",
+  "main": "enrollment.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "private": true
+}
